@@ -8,5 +8,29 @@
         public double PesoCiclista { get; set; }
         public int RecargaMes {  get; set; }
 
+        //METODOS
+        public double CalcularAutonomia()
+        {
+            double autonomiaBase = Bateria / 15.0;
+            bool pesoElevado = PesoCiclista > 90.0;
+            // SE O PESO FOR ACIMA DE 90KG A BATERIA REDUZ PARA 15% DE AUTONOMIA
+            return pesoElevado ? (autonomiaBase * 0.05) : autonomiaBase ;
+        }
+        public double CalcularConsumoMensal()
+        {
+            double kmPorCarga = Bateria / 1000.00;
+            return kmPorCarga * RecargaMes;
+        }
+        public double CalcularCustoMensal()
+        {
+            const double PRECO_KWH = 0.80;
+            return CalcularConsumoMensal() * PRECO_KWH;
+        }
+        public bool ModeloEconomico()
+        {
+            return CalcularConsumoMensal() < 15.00 || (CalcularAutonomia() > 40.0);
+        }
+            
+            
     }
 }
